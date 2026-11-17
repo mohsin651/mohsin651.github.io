@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { papers } from '../data/papers';
 
 function topicsFor(p: typeof papers[number]): string[] {
-  const text = `${p.title} ${p.venue}`.toLowerCase();
+  const text = `${p.title} ${p.venue ?? ''}`.toLowerCase();
   const topics: string[] = [];
   if (/(meme|multimodal|fusion)/.test(text)) topics.push('Multimodal');
   if (/(llm|prompt|language model|nlp|bert)/.test(text)) topics.push('LLM');
@@ -49,7 +49,7 @@ const years = Object.keys(papersByYear).map(Number).sort((a, b) => b - a);
                   {paper.link ? <a href={paper.link} target="_blank" rel="noopener">{paper.title}</a> : paper.title}
                 </h3>
                 <p class="entry-meta">{paper.authors}</p>
-                <p class="entry-meta">{paper.venue}</p>
+                {paper.venue && <p class="entry-meta">{paper.status === 'Submitted' || paper.status === 'Under Review' ? `Submitted to ${paper.venue}` : paper.venue}</p>}
                 {paper.status && paper.status !== 'Published' && <div class="paper-status"><span class="tag">{paper.status}</span></div>}
                 {(paper.link || availablePdf) && <div class="paper-actions">
                   {paper.link && <a class="text-link" href={paper.link} target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>}

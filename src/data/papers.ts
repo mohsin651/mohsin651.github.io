@@ -2,9 +2,9 @@
 export type Paper = {
   title: string;
   authors: string;
-  venue: string;
+  venue?: string;
   year: number;
-  status?: "Published" | "Under Review" | "Accepted" | "In Progress";
+  status?: "Published" | "Preprint" | "Submitted" | "Under Review" | "Accepted" | "In Progress";
   link?: string;
   pdf?: string;
   abstract?: string;
@@ -27,7 +27,6 @@ export const papers: Paper[] = [
     venue: "Neural Networks, Elsevier",
     year: 2024,
     status: "Under Review",
-    pdf: "/papers/LLM-Paper.pdf",
     selected: true,
     abstract: "Past few years have witnessed tremendous progress in artificial intelligence (AI) technologies including but not limited to natural language processing (NLP), metaverse, and generative models. To enhance the security of LLMs and prevent them from responding to adversarial prompts, we utilize machine learning, deep learning and transformer models as external prompt classifiers. Our proposed ensemble of the BERT-DistilBERT model achieved 97.56% accuracy in identifying malicious/adversarial prompts.",
   },
@@ -37,7 +36,7 @@ export const papers: Paper[] = [
     venue: "Intelligent Systems with Applications, Elsevier",
     year: 2024,
     status: "Published",
-    link: "https://www.sciencedirect.com/science/article/pii/S2667305324000097?via%3Dihub#br0110",
+    link: "https://www.sciencedirect.com/science/article/pii/S2667305324000097",
     selected: true,
   },
   {
@@ -45,7 +44,7 @@ export const papers: Paper[] = [
     authors: "Mohsin Imam, Aymen Bennabi, Eduardo Cermeño",
     venue: "ACM AI Letters",
     year: 2026,
-    status: "Under Review",
+    status: "Submitted",
     selected: true,
   },
   {
@@ -93,7 +92,7 @@ export const papers: Paper[] = [
     authors: "Mohsin Imam, Gaurav Gupta",
     venue: "Preprints.org",
     year: 2023,
-    status: "Published",
+    status: "Preprint",
     link: "https://www.preprints.org/manuscript/202310.0690/v2",
   },
   {
@@ -109,7 +108,7 @@ export const papers: Paper[] = [
     authors: "Mohsin Imam, Abdul Quershi",
     venue: "Social Science Research Network",
     year: 2024,
-    status: "Published",
+    status: "Preprint",
     link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4851422",
   },
   {
@@ -129,14 +128,12 @@ export const papers: Paper[] = [
   {
     title: "Enhancing BERT-Based Models for Detecting Race, Violence, and Hate Speech in Low-Resource Settings",
     authors: "Salehah Hamzah, Mohsin Imam, Masnizah Mohammad",
-    venue: "Journal Name",
     year: 2024,
     status: "Under Review",
   },
   {
     title: "Building Blockchain-powered Decentralized Applications with Solidity: A Project-Oriented Guide",
     authors: "Sparsh Sharma, Mohsin Imam",
-    venue: "To be Announced",
     year: 2024,
     status: "In Progress",
   },

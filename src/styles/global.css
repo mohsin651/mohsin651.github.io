@@ -90,7 +90,7 @@
 
 @layer components {
   /* All pages, navigation, and footer share these outer edges. */
-  .container-page { width: min(100% - 4rem, 1080px); margin-inline: auto; }
+  .container-page { width: min(100% - 4rem, 900px); margin-inline: auto; }
   .page-content { padding-block: var(--section-gap); }
   .page-header {
     display: flex;
@@ -198,6 +198,10 @@
   .education-heading h3 { font-size: 1rem; line-height: 1.6; }
   .education-heading span { flex-shrink: 0; color: var(--color-text-subtle); font-size: .8125rem; }
   .education-entry p { margin: .25rem 0 0; color: var(--color-text-muted); font-size: .875rem; }
+  .education-partners { margin: .5rem 0 0; padding-left: 1.1rem; list-style: disc; color: var(--color-text-muted); font-size: .875rem; }
+  .education-partners li + li { margin-top: .375rem; }
+  .education-heading h3 { min-width: 0; }
+  .section-content, .about-copy, .entry-title, .project-description, .project-context { overflow-wrap: anywhere; }
   .site-notice { margin: 1.5rem 0 0; padding-top: .75rem; border-top: 1px solid var(--color-border); color: var(--color-text-subtle); font-size: .8125rem; }
 
   /* Quiet, equal-sized project cards; denser text uses open rows. */
@@ -315,12 +319,13 @@
     .page-header { flex-direction: column; align-items: flex-start; gap: .75rem; margin-bottom: 1rem; padding-bottom: .875rem; }
     .about-layout { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
     .section-intro { flex-direction: column; align-items: flex-start; }
-    .about-entity { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 1.25rem; align-items: center; }
-    .about-entity picture { grid-row: span 2; }
+    .about-entity { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: .75rem 1rem; align-items: center; }
+    .about-entity picture { grid-row: 1; }
     .about-image { border-radius: var(--radius); }
     .profile-caption { margin: 0; }
-    .about-links { margin-top: .5rem; gap: .35rem; }
-    .about-link { min-height: 36px; font-size: .7rem; padding: .25rem; }
+    .about-links { grid-column: 1 / -1; margin-top: 0; gap: .5rem; }
+    .about-link { min-height: 44px; font-size: .8125rem; padding: .375rem; }
+    .filter-button, .action-link { min-height: 44px; }
     .about-link-icon { width: .8rem; height: .8rem; }
     .about-layout { gap: 1.25rem; }
     .about-title { font-size: 2rem; }
