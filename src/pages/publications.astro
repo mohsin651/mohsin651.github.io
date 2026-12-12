@@ -23,8 +23,8 @@ const allTopics = Array.from(new Set(papers.flatMap(topicsFor))).sort();
 const sorted = [...papers]
   .sort((a, b) => b.year - a.year || Number(!!b.selected) - Number(!!a.selected))
   .map((paper) => ({ ...paper, _topics: topicsFor(paper), _pdf: availablePdf(paper) }));
-const linkedPapers = sorted.filter((paper) => paper.link || paper._pdf);
-const unlinkedPapers = sorted.filter((paper) => !paper.link && !paper._pdf);
+const linkedPapers = sorted.filter((paper) => !paper.nonArchival && (paper.link || paper._pdf));
+const unlinkedPapers = sorted.filter((paper) => paper.nonArchival || (!paper.link && !paper._pdf));
 const papersByYear = linkedPapers.reduce((acc, paper) => {
   if (!acc[paper.year]) acc[paper.year] = [];
   acc[paper.year].push(paper);
@@ -41,7 +41,7 @@ if (unlinkedPapers.length) {
   groups.push({
     id: 'non-archival',
     heading: 'Non-Archival & Ongoing Work',
-    description: 'Manuscripts and ongoing work without a public paper or PDF link.',
+    description: 'Non-archival reports, unlinked manuscripts and ongoing work.',
     papers: unlinkedPapers,
   });
 }
@@ -49,7 +49,7 @@ if (unlinkedPapers.length) {
 
 <Layout title="Publications" description="Research publications by Mohsin Imam">
   <div class="container-page page-content">
-    <PageHeader title="Publications" eyebrow="Research" description="Publications and preprints by year, with unlinked manuscripts and ongoing work listed separately." />
+    <PageHeader title="Publications" eyebrow="Research" description="Publications and preprints by year, with non-archival reports, unlinked manuscripts and ongoing work listed separately." />
 
     <div class="filter-bar">
       <div class="filter-row" id="topic-filter" role="group" aria-label="Filter publications by topic">

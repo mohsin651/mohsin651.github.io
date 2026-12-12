@@ -9,9 +9,18 @@ export type Paper = {
   pdf?: string;
   abstract?: string;
   selected?: boolean; // show on homepage
+  nonArchival?: boolean; // explicitly place in the non-archival section, even with a PDF
 };
 
 export const papers: Paper[] = [
+  {
+    title: "Cross-Camera Re-Identification on Urban Elements 2026: A Two-Seed Ensemble with Camera-Adversarial Refinement",
+    authors: "Mohsin Imam, Shihab Muhtasim",
+    venue: "Urban Elements ReID Challenge 2026 — Team SkyNet technical report (non-archival)",
+    year: 2026,
+    nonArchival: true,
+    pdf: "/pdf/urban-elements-reid-challenge-report.pdf",
+  },
   {
     title: "Hybrid AI for Intelligent Video and VSaaS: Bringing Vision-Language Model Analytics to the Edge",
     authors: "Pubudu Silva, David Raske, Basak Caprak Senzeybek, Jorge Abrines, Ana Pérez, Mohsin Imam, Biswarup Mukherjee",
