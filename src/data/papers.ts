@@ -4,7 +4,7 @@ export type Paper = {
   authors: string;
   venue?: string;
   year: number;
-  status?: "Published" | "Preprint" | "Submitted" | "Under Review" | "Accepted" | "Accepted, Non-Archival" | "In Progress";
+  status?: "Published" | "Industrial White Paper" | "Preprint" | "Submitted" | "Under Review" | "Accepted" | "Accepted, Non-Archival" | "In Progress";
   link?: string;
   pdf?: string;
   abstract?: string;
@@ -13,12 +13,22 @@ export type Paper = {
 
 export const papers: Paper[] = [
   {
+    title: "Hybrid AI for Intelligent Video and VSaaS: Bringing Vision-Language Model Analytics to the Edge",
+    authors: "Pubudu Silva, David Raske, Basak Caprak Senzeybek, Jorge Abrines, Ana Pérez, Mohsin Imam, Biswarup Mukherjee",
+    venue: "Intel Corporation & Vaelsys",
+    year: 2026,
+    status: "Industrial White Paper",
+    link: "https://www.intel.com/content/www/us/en/content-details/931786/hybrid-ai-for-intelligent-video.html",
+    pdf: "https://cdrdv2.intel.com/v1/dl/getContent/931786?fileName=931786_Hybrid_AI_for_Intelligent_Video_and_VSaaS_Whitepaper_Rev1.0.pdf",
+    selected: true,
+  },
+  {
     title: "DAMM: Dynamic Modality Aware Weighted Embeddings Fusion for Multimodal Meme Detection",
     authors: "Mohsin Imam, Utathya Aich, Ram Sarkar",
     venue: "Knowledge-Based Systems, Elsevier",
     year: 2026,
     status: "Published",
-    link: "https://www.sciencedirect.com/science/article/pii/S095070512600852X",
+    link: "https://doi.org/10.1016/j.knosys.2026.116126",
     selected: true,
   },
   {
@@ -55,7 +65,7 @@ export const papers: Paper[] = [
     venue: "Intelligent Systems with Applications, Elsevier",
     year: 2024,
     status: "Published",
-    link: "https://www.sciencedirect.com/science/article/pii/S2667305324000097",
+    link: "https://doi.org/10.1016/j.iswa.2024.200333",
     selected: true,
   },
   {
@@ -70,35 +80,36 @@ export const papers: Paper[] = [
   },
   {
     title: "An Ensemble Method for Categorizing Cardiovascular Disease",
-    authors: "Mohsin Imam, Sufiyan Adam, Neetu Agarwal, Suyash Kumar, Anjana Gosain",
+    authors: "Mohsin Imam, Sufiyan Adam, Neetu Agrawal, Suyash Kumar, Anjana Gosain",
     venue: "International Conference on Advances in IoT and Security with AI",
     year: 2023,
     status: "Published",
-    link: "https://link.springer.com/chapter/10.1007/978-981-99-5088-1_24",
+    link: "https://doi.org/10.1007/978-981-99-5088-1_24",
   },
   {
-    title: "Study of Student Personality Trait on Spear-Phishing Susceptibility Behaviour",
+    title: "Study of Student Personality Trait on Spear-Phishing Susceptibility Behavior",
     authors: "Mohamad Alhaddad, Masnizah Mohd, Faizan Qamar, Mohsin Imam",
     venue: "International Journal of Advanced Computer Science and Applications (IJACSA), 14(5)",
     year: 2023,
     status: "Published",
-    link: "https://thesai.org/Publications/ViewPaper?Volume=14&Issue=5&Code=IJACSA&SerialNo=71",
+    link: "https://doi.org/10.14569/IJACSA.2023.0140571",
+    pdf: "https://thesai.org/Downloads/Volume14No5/Paper_71-Study_of_Student_Personality_Trait_on_Spear_Phishing.pdf",
   },
   {
-    title: "Review on Applications and Security of Blockchain",
+    title: "A Review of Applications and Security: Blockchain Technology",
     authors: "Mohsin Imam, Kavita Saini",
     venue: "Book Chapter: Blockchain and EHR, Nova Science Publisher",
-    year: 2023,
+    year: 2024,
     status: "Published",
     link: "https://novapublishers.com/shop/blockchain-and-ehr/",
   },
   {
     title: "Cyber Threat Analysis and Mitigation in Emerging Information Technology (IT) Trends",
     authors: "Mohsin Imam, Mohd Anas Wajid, Bharat Bhushan, Alaa Ali Hameed, Akhtar Jamil",
-    venue: "International Conference on Emerging Trends and Applications in Artificial Intelligence",
-    year: 2023,
+    venue: "Emerging Trends and Applications in Artificial Intelligence, ICETAI 2023, Springer",
+    year: 2024,
     status: "Published",
-    link: "https://www.springerprofessional.de/en/cyber-threat-analysis-and-mitigation-in-emerging-information-tec/27041128",
+    link: "https://doi.org/10.1007/978-3-031-56728-5_47",
   },
   {
     title: "Comparative Analysis of Deep Learning Models for Alzheimer's Disease Stage Classification Using Transfer Learning",
@@ -114,30 +125,32 @@ export const papers: Paper[] = [
     venue: "Preprints.org",
     year: 2023,
     status: "Preprint",
-    link: "https://www.preprints.org/manuscript/202310.0690/v2",
+    link: "https://doi.org/10.20944/preprints202310.0690.v2",
+    pdf: "https://www.preprints.org/manuscript/202310.0690/v2/download",
   },
   {
     title: "Parametric Optimization and Comparative Study of Machine Learning and Deep Learning Algorithms for Breast Cancer Diagnosis",
-    authors: "Parul Jain, Shalini Gupta, Sufiyan Adam, Mohsin Imam",
+    authors: "Parul Jain, Shalini Aggarwal, Sufiyan Adam, Mohsin Imam",
     venue: "Breast Disease, IOS Press",
     year: 2024,
     status: "Published",
-    link: "https://content.iospress.com/articles/breast-disease/bd240018",
+    link: "https://doi.org/10.3233/BD-240018",
   },
   {
     title: "Assessing AI Chatbot Responses in Promoting COVID-19 Vaccine Acceptance",
-    authors: "Mohsin Imam, Abdul Quershi",
+    authors: "Abdul Aahad Qureshi, Mohsin Imam",
     venue: "Social Science Research Network",
     year: 2024,
     status: "Preprint",
-    link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4851422",
+    link: "https://doi.org/10.2139/ssrn.4851422",
   },
   {
-    title: "Adversarial Learning of Security Risk in Cobots Driven Industry",
-    authors: "Mohsin Imam, Mohd Anas Wajid, Aasim Zafar, Mohammad Saif Wajid, Neeraj Baishwar, Sameer Awasthi",
+    title: "Adversarial Learning for Enhancing Security in Cobot-Driven Industries: A Machine Learning Approach to Risk Mitigation",
+    authors: "Mohsin Imam, Mohd Anas Wajid, Claudia Camacho-Zuñiga, Mohammad Saif Wajid, Shalini Aggarwal",
     venue: "Book chapter: Intersection of Machine Learning and Computational Social Sciences, CRC Press",
-    year: 2024,
-    status: "Accepted",
+    year: 2026,
+    status: "Published",
+    link: "https://doi.org/10.1201/9781003766902-11",
   },
   {
     title: "Applications of Multimodal Deep Learning in Medicine",
