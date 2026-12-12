@@ -19,7 +19,7 @@ export const papers: Paper[] = [
     venue: "Urban Elements ReID Challenge 2026 — Team SkyNet technical report (non-archival)",
     year: 2026,
     nonArchival: true,
-    pdf: "/pdf/urban-elements-reid-challenge-report.pdf",
+    pdf: "/pdf/urban-elements-reid-challenge-report-revised.pdf",
   },
   {
     title: "Hybrid AI for Intelligent Video and VSaaS: Bringing Vision-Language Model Analytics to the Edge",
