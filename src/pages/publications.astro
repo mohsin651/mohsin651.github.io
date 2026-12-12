@@ -4,6 +4,10 @@ import PageHeader from '../components/PageHeader.astro';
 import { existsSync } from 'node:fs';
 import { papers } from '../data/papers';
 
+function availablePdf(p: typeof papers[number]): string | undefined {
+  return p.pdf && (!p.pdf.startsWith('/') || existsSync(new URL(`../../public${p.pdf}`, import.meta.url))) ? p.pdf : undefined;
+}
+
 function topicsFor(p: typeof papers[number]): string[] {
   const text = `${p.title} ${p.venue ?? ''}`.toLowerCase();
   const topics: string[] = [];
@@ -16,44 +20,63 @@ function topicsFor(p: typeof papers[number]): string[] {
 }
 
 const allTopics = Array.from(new Set(papers.flatMap(topicsFor))).sort();
-const sorted = [...papers].sort((a, b) => b.year - a.year || Number(!!b.selected) - Number(!!a.selected));
-const papersByYear = sorted.reduce((acc, paper) => {
+const sorted = [...papers]
+  .sort((a, b) => b.year - a.year || Number(!!b.selected) - Number(!!a.selected))
+  .map((paper) => ({ ...paper, _topics: topicsFor(paper), _pdf: availablePdf(paper) }));
+const linkedPapers = sorted.filter((paper) => paper.link || paper._pdf);
+const unlinkedPapers = sorted.filter((paper) => !paper.link && !paper._pdf);
+const papersByYear = linkedPapers.reduce((acc, paper) => {
   if (!acc[paper.year]) acc[paper.year] = [];
-  acc[paper.year].push({ ...paper, _topics: topicsFor(paper) });
+  acc[paper.year].push(paper);
   return acc;
-}, {} as Record<number, Array<typeof papers[number] & { _topics: string[] }>>);
+}, {} as Record<number, typeof sorted>);
 const years = Object.keys(papersByYear).map(Number).sort((a, b) => b - a);
+const groups: Array<{ id: string; heading: string; year?: number; description?: string; papers: typeof sorted }> = years.map((year) => ({
+  id: `year-${year}`,
+  heading: String(year),
+  year,
+  papers: papersByYear[year],
+}));
+if (unlinkedPapers.length) {
+  groups.push({
+    id: 'non-archival',
+    heading: 'Non-Archival & Ongoing Work',
+    description: 'Manuscripts and ongoing work without a public paper or PDF link.',
+    papers: unlinkedPapers,
+  });
+}
 ---
 
 <Layout title="Publications" description="Research publications by Mohsin Imam">
   <div class="container-page page-content">
-    <PageHeader title="Publications" eyebrow="Research" description="Papers, preprints, and ongoing work, organized by year and research topic." />
+    <PageHeader title="Publications" eyebrow="Research" description="Publications and preprints by year, with unlinked manuscripts and ongoing work listed separately." />
 
     <div class="filter-bar">
       <div class="filter-row" id="topic-filter" role="group" aria-label="Filter publications by topic">
         <button type="button" class="filter-button active" data-topic="all" aria-pressed="true">All topics</button>
         {allTopics.map((topic) => <button type="button" class="filter-button" data-topic={topic} aria-pressed="false">{topic}</button>)}
       </div>
-      <p id="publication-status" class="result-count" role="status">All publications</p>
+      <p id="publication-status" class="result-count" role="status">All research outputs</p>
     </div>
 
-    {years.map((year) => (
-      <section class="year-section" data-year={year} aria-labelledby={`year-${year}`}>
-        <h2 class="year-heading" id={`year-${year}`}>{year}</h2>
+    {groups.map((group) => (
+      <section class="year-section publication-section" data-year={group.year} aria-labelledby={group.id}>
+        <h2 class="year-heading" id={group.id}>{group.heading}</h2>
+        {group.description && <p class="entry-meta">{group.description}</p>}
         <div>
-          {papersByYear[year].map((paper) => {
-            const availablePdf = paper.pdf && (!paper.pdf.startsWith('/') || existsSync(new URL(`../../public${paper.pdf}`, import.meta.url)));
+          {group.papers.map((paper) => {
             return (
               <article class="paper-entry" data-topics={paper._topics.join(',')}>
                 <h3 class="entry-title">
-                  {paper.link ? <a href={paper.link} target="_blank" rel="noopener">{paper.title}</a> : paper.title}
+                  {paper.link || paper._pdf ? <a href={paper.link || paper._pdf} target="_blank" rel="noopener">{paper.title}</a> : paper.title}
                 </h3>
                 <p class="entry-meta">{paper.authors}</p>
+                {!group.year && <p class="entry-meta">{paper.year}</p>}
                 {paper.venue && <p class="entry-meta">{paper.status === 'Submitted' || paper.status === 'Under Review' ? `Submitted to ${paper.venue}` : paper.venue}</p>}
                 {paper.status && paper.status !== 'Published' && <div class="paper-status"><span class="tag">{paper.status}</span></div>}
-                {(paper.link || availablePdf) && <div class="paper-actions">
+                {(paper.link || paper._pdf) && <div class="paper-actions">
                   {paper.link && paper.link !== paper.pdf && <a class="text-link" href={paper.link} target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>}
-                  {availablePdf && <a class="text-link" href={paper.pdf} target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a>}
+                  {paper._pdf && <a class="text-link" href={paper._pdf} target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a>}
                 </div>}
                 {paper.abstract && <details class="abstract-details"><summary>Abstract</summary><div class="abstract">{paper.abstract}</div></details>}
               </article>
@@ -68,7 +91,7 @@ const years = Object.keys(papersByYear).map(Number).sort((a, b) => b - a);
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-button[data-topic]');
   const entries = document.querySelectorAll<HTMLElement>('.paper-entry');
-  const sections = document.querySelectorAll<HTMLElement>('.year-section');
+  const sections = document.querySelectorAll<HTMLElement>('.publication-section');
   buttons.forEach((button) => button.addEventListener('click', () => {
     const topic = button.dataset.topic;
     buttons.forEach((item) => {
@@ -83,6 +106,6 @@ const years = Object.keys(papersByYear).map(Number).sort((a, b) => b - a);
       section.hidden = !Array.from(section.querySelectorAll<HTMLElement>('.paper-entry')).some((entry) => !entry.hidden);
     });
     const statusLabel = document.getElementById('publication-status');
-    if (statusLabel) statusLabel.textContent = topic === 'all' ? 'All publications' : `${topic} publications`;
+    if (statusLabel) statusLabel.textContent = topic === 'all' ? 'All research outputs' : `${topic} research outputs`;
   }));
 </script>
