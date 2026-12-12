@@ -272,7 +272,7 @@
   .paper-entry { padding-block: .75rem; border-bottom: 1px solid var(--color-border); }
   .paper-entry:first-child { padding-top: 0; }
   .paper-entry:last-child { padding-bottom: 0; border-bottom: 0; }
-  .paper-entry h3 { font-size: 1.125rem; line-height: 1.5; }
+  .paper-entry h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
   .paper-status { margin-top: .375rem; }
   .paper-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .75rem; margin-top: .375rem; }
   .abstract-details { margin-top: .375rem; }

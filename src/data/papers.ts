@@ -4,7 +4,7 @@ export type Paper = {
   authors: string;
   venue?: string;
   year: number;
-  status?: "Published" | "Preprint" | "Submitted" | "Under Review" | "Accepted" | "In Progress";
+  status?: "Published" | "Preprint" | "Submitted" | "Under Review" | "Accepted" | "Accepted, Non-Archival" | "In Progress";
   link?: string;
   pdf?: string;
   abstract?: string;
@@ -20,6 +20,25 @@ export const papers: Paper[] = [
     status: "Published",
     link: "https://www.sciencedirect.com/science/article/pii/S095070512600852X",
     selected: true,
+  },
+  {
+    title: "SkyAdapt: Physics-Grounded Color Modeling for Source-Free Drone Detection Under Varying Illumination",
+    authors: "Mohsin Imam",
+    venue: "V3SC Workshop, ICPR",
+    year: 2026,
+    status: "Accepted, Non-Archival",
+    link: "/pdf/skyadapt-mohsin-imam.pdf",
+    pdf: "/pdf/skyadapt-mohsin-imam.pdf",
+    selected: true,
+  },
+  {
+    title: "Pulse Rate Variability During Self-Selected Music Listening: An Exploratory Pilot Study",
+    authors: "Mohsin Imam, Sofia Acosta, Gourab Roy, Márton Áron Goda, Janka Hatvani",
+    venue: "IEEE Signal Processing in Medicine and Biology Symposium (SPMB)",
+    year: 2026,
+    status: "Accepted",
+    link: "https://isip.piconepress.com/conferences/ieee_spmb/2026/papers/09_spmb_p01_03.pdf",
+    pdf: "https://isip.piconepress.com/conferences/ieee_spmb/2026/papers/09_spmb_p01_03.pdf",
   },
   {
     title: "On Utilizing Deep Learning Models for Preventing Harmful Response in LLMs",
@@ -45,6 +64,8 @@ export const papers: Paper[] = [
     venue: "ACM AI Letters",
     year: 2026,
     status: "Submitted",
+    link: "/pdf/vlm-anomaly-counterfactual-reliability.pdf",
+    pdf: "/pdf/vlm-anomaly-counterfactual-reliability.pdf",
     selected: true,
   },
   {
